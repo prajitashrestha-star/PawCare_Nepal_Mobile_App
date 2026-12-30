@@ -48,29 +48,42 @@ class _SignupPageState extends State<SignupPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Sign up')),
-      body: Form(
-        key: formKey,
-        child: ListView(
-          padding: const EdgeInsets.all(24),
-          children: [
-            Text('Join PawCare Nepal', style: heading()),
-            const SizedBox(height: 24),
-            field('Full name', name, checkName),
-            field('Email', email, checkEmail),
-            field('Password', password, checkPassword, secret: true),
-            field('Confirm password', confirm, checkConfirm, secret: true),
-            FilledButton(
-              onPressed: signup,
-              child: const Text('Create Account'),
-            ),
-            TextButton(
-              onPressed: () {
-                Navigator.pop(context);
-              },
-              child: const Text('Already have an account? Login'),
-            ),
-          ],
+      appBar: AppBar(),
+      body: SafeArea(
+        child: Form(
+          key: formKey,
+          child: ListView(
+            padding: const EdgeInsets.all(24),
+            children: [
+              const Center(child: Mascot(size: 110)),
+              const SizedBox(height: 20),
+              Text(
+                'Join PawCare Nepal',
+                textAlign: TextAlign.center,
+                style: heading(28),
+              ),
+              const SizedBox(height: 8),
+              const Text(
+                'Create an account for you and your pets',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: grey),
+              ),
+              const SizedBox(height: 28),
+              field('Full name', name, checkName),
+              field('Email', email, checkEmail),
+              field('Password', password, checkPassword, secret: true),
+              field('Confirm password', confirm, checkConfirm, secret: true),
+              const SizedBox(height: 8),
+              FilledButton(
+                onPressed: signup,
+                child: const Text('Create account'),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text('Already have an account? Login'),
+              ),
+            ],
+          ),
         ),
       ),
     );

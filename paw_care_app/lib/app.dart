@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'pages/splash_screen.dart';
+import 'theme/theme_data.dart';
 
 const green = Color(0xFF44694A);
 const sage = Color(0xFFBAD6AD);
@@ -16,36 +17,11 @@ class PawCareApp extends StatelessWidget {
     return MaterialApp(
       title: 'PawCare Nepal',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorSchemeSeed: green,
-        scaffoldBackgroundColor: cream,
-        appBarTheme: const AppBarTheme(
-          backgroundColor: cream,
-          foregroundColor: green,
-        ),
-        inputDecorationTheme: InputDecorationTheme(
-          filled: true,
-          fillColor: Colors.white,
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-        ),
-        filledButtonTheme: FilledButtonThemeData(
-          style: FilledButton.styleFrom(
-            backgroundColor: sage,
-            foregroundColor: Colors.black,
-            minimumSize: const Size(double.infinity, 52),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-            ),
-          ),
-        ),
-      ),
+      theme: getApplicationTheme(),
       home: const SplashScreen(),
     );
   }
 }
-
 
 void goTo(BuildContext context, Widget page) {
   Navigator.pushReplacement(
@@ -53,7 +29,6 @@ void goTo(BuildContext context, Widget page) {
     MaterialPageRoute(builder: (context) => page),
   );
 }
-
 
 TextStyle heading([double size = 24]) {
   return TextStyle(
